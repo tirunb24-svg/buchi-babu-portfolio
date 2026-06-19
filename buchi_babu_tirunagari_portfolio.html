@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buchi Babu Tirunagari · Sr. Cloud & DevOps Engineer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1f3d;
+    --navy-light: #1a3260;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-mid: #93c5fd;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --text-faint: #9ca3af;
+    --border: #e5e7eb;
+    --surface: #f9fafb;
+    --white: #ffffff;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 56px;
+  }
+  .nav-name { color: #fff; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: #94a3b8; font-size: 13px; text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 4rem 2.5rem 3.5rem;
+    color: #fff;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 2rem; align-items: flex-start; }
+  .avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--accent); border: 3px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 600; color: #fff;
+    flex-shrink: 0; letter-spacing: -0.5px;
+  }
+  .hero-text h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 4px; }
+  .hero-subtitle { font-size: 14px; color: var(--accent-mid); font-weight: 500; margin-bottom: 12px; }
+  .hero-bio { font-size: 14px; color: #cbd5e1; line-height: 1.7; max-width: 560px; margin-bottom: 20px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: #cbd5e1;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 4px 11px; border-radius: 20px;
+  }
+
+  /* CONTACT BAR */
+  .contact-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2.5rem;
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    max-width: 100%;
+  }
+  .contact-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-muted); }
+  .contact-item a { color: var(--accent); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+  .ci-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-light); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ci-dot svg { width: 14px; height: 14px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 0 2.5rem 4rem; }
+
+  /* SECTIONS */
+  .section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  /* METRICS */
+  .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 0; }
+  .metric {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.1rem 1rem; text-align: center;
+  }
+  .metric-val { font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: -1px; }
+  .metric-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.1rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .skill-card:hover { border-color: var(--accent-mid); box-shadow: 0 2px 8px rgba(37,99,235,0.08); }
+  .sk-icon { font-size: 20px; margin-bottom: 8px; }
+  .sk-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .sk-tags { font-size: 11.5px; color: var(--text-muted); line-height: 1.7; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; }
+  .tl-item { display: flex; gap: 1.25rem; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; padding-top: 3px; flex-shrink: 0; width: 16px; }
+  .tl-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--border); background: var(--white);
+    flex-shrink: 0; z-index: 1;
+  }
+  .tl-dot.current { background: var(--accent); border-color: var(--accent); }
+  .tl-line { width: 2px; background: var(--border); flex: 1; margin-top: 3px; }
+  .tl-body { flex: 1; padding-bottom: 2rem; }
+  .tl-role { font-size: 14px; font-weight: 600; color: var(--text); }
+  .tl-company { font-size: 13px; color: var(--accent); font-weight: 500; margin-top: 1px; }
+  .tl-date { font-size: 11.5px; color: var(--text-faint); margin: 3px 0 10px; }
+  .tl-bullets { list-style: none; padding: 0; }
+  .tl-bullets li {
+    font-size: 13px; color: var(--text-muted); line-height: 1.65;
+    padding: 2px 0 2px 16px; position: relative;
+  }
+  .tl-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent-mid); font-size: 11px; top: 4px; }
+  .tl-env {
+    margin-top: 10px; font-size: 11px; color: var(--text-faint);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: var(--radius-sm);
+    display: inline-block; line-height: 1.6;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .proj-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.1rem 1.2rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .proj-card:hover { border-color: var(--accent-mid); box-shadow: 0 2px 10px rgba(37,99,235,0.07); }
+  .proj-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 600;
+    color: var(--accent); background: var(--accent-light);
+    padding: 2px 9px; border-radius: 20px; margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+  .proj-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .proj-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .contact-card {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 0.9rem 1rem;
+  }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-light); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-card-label { font-size: 10.5px; color: var(--text-faint); margin-bottom: 1px; }
+  .contact-card-val { font-size: 13px; color: var(--text); font-weight: 500; }
+  .contact-card-val a { color: var(--accent); text-decoration: none; }
+  .contact-card-val a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: #64748b;
+    text-align: center; font-size: 12px; padding: 1.5rem;
+  }
+  footer span { color: #94a3b8; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero { padding: 2.5rem 1.25rem; }
+    .hero-inner { flex-direction: column; gap: 1rem; }
+    .contact-bar { padding: 0.75rem 1.25rem; }
+    main { padding: 0 1.25rem 3rem; }
+    .metrics-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media print {
+    nav { position: static; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Buchi Babu Tirunagari</span>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="avatar">BT</div>
+    <div class="hero-text">
+      <h1>Buchi Babu Tirunagari</h1>
+      <div class="hero-subtitle">Sr. Cloud &amp; DevOps Engineer &nbsp;·&nbsp; Solution Architect &nbsp;·&nbsp; SRE</div>
+      <p class="hero-bio">14+ years of IT experience including 6+ years in cloud engineering and DevOps. Specializing in cloud infrastructure automation, Databricks/Delta Lake platforms, CI/CD pipelines, Kubernetes orchestration, and multi-cloud architecture across AWS, Azure, and GCP.</p>
+      <div class="hero-badges">
+        <span class="badge">📍 Apex, NC</span>
+        <span class="badge">📞 (919) 435-4585</span>
+        <span class="badge">✅ Open to opportunities</span>
+        <span class="badge">🌐 Remote / Hybrid</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <div class="contact-item">
+    <div class="ci-dot">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+    </div>
+    <a href="mailto:tirunb24@gmail.com">tirunb24@gmail.com</a>
+  </div>
+  <div class="contact-item">
+    <div class="ci-dot">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </div>
+    <a href="https://www.linkedin.com/in/buchi-babu-tirunagari" target="_blank">linkedin.com/in/buchi-babu-tirunagari</a>
+  </div>
+  <div class="contact-item">
+    <div class="ci-dot">
+      <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    </div>
+    B.E. Telecommunication · Visvesvaraya Technological University
+  </div>
+</div>
+
+<main>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-label">Core skills</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="sk-icon">☁️</div>
+        <div class="sk-name">Cloud platforms</div>
+        <div class="sk-tags">AWS · Azure · GCP · EC2 · S3 · VPC · IAM · Lambda · GKE · AKS</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">⚙️</div>
+        <div class="sk-name">DevOps &amp; CI/CD</div>
+        <div class="sk-tags">Terraform · Ansible · Jenkins · GitHub Actions · Cloud Build · Maven</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🔷</div>
+        <div class="sk-name">Databricks</div>
+        <div class="sk-tags">Delta Lake · Spark SQL · Unity Catalog · Workflows · MLflow · Notebooks</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🐳</div>
+        <div class="sk-name">Containers</div>
+        <div class="sk-tags">Docker · Kubernetes · OpenShift · Mesos · Helm · EKS · GKE · AKS</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🐍</div>
+        <div class="sk-name">Scripting</div>
+        <div class="sk-tags">Python · Bash/Shell · PowerShell · YAML · Groovy · Ruby</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">📊</div>
+        <div class="sk-name">Monitoring</div>
+        <div class="sk-tags">Prometheus · Grafana · Splunk · ELK · CloudWatch · Cloud Logging</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🌿</div>
+        <div class="sk-name">Version control</div>
+        <div class="sk-tags">Git · GitHub · Bitbucket · SVN · CVS</div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🔧</div>
+        <div class="sk-name">Config management</div>
+        <div class="sk-tags">Ansible · Chef · Puppet · CloudFormation · ARM Templates</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-label">Experience</div>
+
+    <div class="metrics-row" style="margin-bottom: 2rem;">
+      <div class="metric"><div class="metric-val">14+</div><div class="metric-label">Years IT experience</div></div>
+      <div class="metric"><div class="metric-val">6+</div><div class="metric-label">Years cloud &amp; DevOps</div></div>
+      <div class="metric"><div class="metric-val">3</div><div class="metric-label">Cloud platforms</div></div>
+      <div class="metric"><div class="metric-val">5</div><div class="metric-label">Major employers</div></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot current"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-role">Solution Architect</div>
+          <div class="tl-company">Elevance Health · Mason, OH</div>
+          <div class="tl-date">January 2023 – Present</div>
+          <ul class="tl-bullets">
+            <li>Designed and automated end-to-end Databricks workspace provisioning using Terraform, including Unity Catalog, cluster policies, and secure networking</li>
+            <li>Migrated legacy applications to Azure Kubernetes Service (AKS), reducing release downtime significantly</li>
+            <li>Implemented Prometheus &amp; Grafana monitoring, improving incident response times for AKS-hosted applications</li>
+            <li>Designed GCP infrastructure using VPC networks, Cloud NAT, load balancers, IAM roles, and org-level policies</li>
+            <li>Built CI/CD pipelines using Cloud Build, Artifact Registry, and GitHub Actions for GKE and Cloud Run deployments</li>
+            <li>Automated Python scripts eliminating 10+ hours/week of manual operational effort</li>
+          </ul>
+          <div class="tl-env">AWS · Azure · GCP · Databricks · Kubernetes · Terraform · Jenkins · Docker · Python</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-role">Sr. Cloud DevOps Engineer / SRE</div>
+          <div class="tl-company">EAC Inc · New York, NY</div>
+          <div class="tl-date">June 2022 – January 2023</div>
+          <ul class="tl-bullets">
+            <li>Managed AWS infrastructure (EC2, S3, VPC, Lambda, IAM) with automation and configuration management tools</li>
+            <li>Designed and built virtual Data Centre in AWS cloud for Enterprise Data Warehouse hosting</li>
+            <li>Implemented Docker container pipelines and Kubernetes microservices clusters on OpenStack</li>
+            <li>Automated deployments via Jenkins CI/CD pipelines, Ansible roles, and Ansible Tower job templates</li>
+          </ul>
+          <div class="tl-env">AWS · Ansible · Docker · Kubernetes · Jenkins · Python · Git</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-role">DevOps Cloud Engineer / SRE</div>
+          <div class="tl-company">Procter &amp; Gamble · Cincinnati, OH</div>
+          <div class="tl-date">April 2017 – May 2022</div>
+          <ul class="tl-bullets">
+            <li>Created AWS CloudFormation templates for custom VPCs, subnets, EC2, ELB, RDS, S3, Route53, SNS, SQS</li>
+            <li>Converted AWS infrastructure to serverless architecture (Lambda) deployed via Terraform</li>
+            <li>Authored Chef Cookbooks in Ruby to automate middleware installation (Apache Tomcat, JDK) and configuration</li>
+            <li>Deployed production-ready, load-balanced, auto-scaling Kubernetes infrastructure on AWS with Docker orchestration</li>
+            <li>Built Splunk dashboards for authentication breach monitoring and application log analysis</li>
+          </ul>
+          <div class="tl-env">AWS · Terraform · Chef · Docker · Kubernetes · Jenkins · Splunk · OpenStack · Python</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-role">DevOps Administrator</div>
+          <div class="tl-company">HPE (Hewlett Packard Enterprise) · Cincinnati, OH</div>
+          <div class="tl-date">December 2014 – April 2017</div>
+          <ul class="tl-bullets">
+            <li>Designed Azure Enterprise Integration architecture using Service Bus, App Service, Active Directory, and Storage</li>
+            <li>Deployed infrastructure using Azure Terraform for dev, test, and production environments</li>
+            <li>Wrote Ansible Playbooks with Python SDK to manage Azure node configurations and automate deployments</li>
+            <li>Set up Kubernetes clusters for microservices; automated cluster management via Ansible playbooks</li>
+            <li>Built real-time data pipelines and streaming applications using Kafka</li>
+          </ul>
+          <div class="tl-env">Azure · Terraform · Ansible · Kubernetes · Docker · Jenkins · Kafka · Python · PowerShell</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <div class="tl-role">Software Engineer</div>
+          <div class="tl-company">Unilever · Bangalore, India</div>
+          <div class="tl-date">January 2012 – December 2014</div>
+          <ul class="tl-bullets">
+            <li>SharePoint administrator for MOSS 2007 &amp; 2010; managed web applications and site collections</li>
+            <li>Implemented PowerShell scripts for CPU/disk usage and application pool monitoring reports</li>
+            <li>Led migration from MOSS 2007 to SharePoint 2010, including pre-migration cleanup and data validation</li>
+          </ul>
+          <div class="tl-env">SharePoint · PowerShell · Windows Server</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-label">Key projects &amp; achievements</div>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <span class="proj-tag">Databricks</span>
+        <div class="proj-title">Unity Catalog automation platform</div>
+        <div class="proj-desc">Terraform-automated Databricks workspace provisioning with Unity Catalog, metastore setup, storage credentials, external locations, and permission models at Elevance Health.</div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">GCP</span>
+        <div class="proj-title">Multi-cloud CI/CD on GKE</div>
+        <div class="proj-desc">Built end-to-end CI/CD pipelines using Cloud Build, Artifact Registry, and GitHub Actions with automated deployments to GKE and Cloud Run for enterprise workloads.</div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">AWS</span>
+        <div class="proj-title">Serverless infrastructure migration</div>
+        <div class="proj-desc">Converted existing AWS infrastructure to serverless Lambda architecture, deployed via Terraform, and migrated on-premises data via AWS Snowball at Procter &amp; Gamble.</div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">Azure</span>
+        <div class="proj-title">AKS migration &amp; observability</div>
+        <div class="proj-desc">Migrated legacy apps to Azure Kubernetes Service with Prometheus/Grafana monitoring, reducing release downtime and improving MTTR for production incidents.</div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">DevOps</span>
+        <div class="proj-title">Enterprise Data Warehouse on AWS</div>
+        <div class="proj-desc">Designed and built a virtual Data Centre on AWS for EAC Inc's EDW with VPC, IAM, Lambda, and full CI/CD automation via Jenkins and Ansible.</div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">Automation</span>
+        <div class="proj-title">Python ops automation</div>
+        <div class="proj-desc">Developed Python and Bash automation scripts at Elevance Health, eliminating 10+ hours per week of manual operational work across infrastructure teams.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-label">Get in touch</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l1.2-.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-val">(919) 435-4585</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-val"><a href="mailto:tirunb24@gmail.com">tirunb24@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">LinkedIn</div>
+          <div class="contact-card-val"><a href="https://www.linkedin.com/in/buchi-babu-tirunagari" target="_blank">buchi-babu-tirunagari</a></div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Location</div>
+          <div class="contact-card-val">Apex, NC &nbsp;·&nbsp; Open to remote</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Buchi Babu Tirunagari</span> &nbsp;·&nbsp; Sr. Cloud &amp; DevOps Engineer &nbsp;·&nbsp; Apex, NC
+</footer>
+
+</body>
+</html>
